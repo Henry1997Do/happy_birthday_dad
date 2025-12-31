@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Chalkboard SE', 'Arial Rounded MT Bold', sans-serif;
+            background: linear-gradient(135deg, #d5e8f5 0%, #c5ddef 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Dây cờ trang trí */
+        .bunting {
+            position: absolute;
+            top: 20px;
+            width: 100%;
+            height: 100px;
+            z-index: 1;
+        }
+
+        .bunting-left {
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        .bunting-right {
+            position: absolute;
+            right: 0;
+            top: 0;
+        }
+
+        .flag {
+            width: 0;
+            height: 0;
+            border-left: 25px solid transparent;
+            border-right: 25px solid transparent;
+            border-top: 40px solid #7bb3f0;
+            display: inline-block;
+            margin: 0 5px;
+            position: relative;
+        }
+
+        .flag::before {
+            content: '';
+            position: absolute;
+            top: -35px;
+            left: -23px;
+            width: 46px;
+            height: 3px;
+            background: #333;
+        }
+
+        /* Ngôi sao trang trí */
+        .star {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #333;
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+        }
+
+        .star1 {
+            top: 15%;
+            left: 5%;
+        }
+
+        .star2 {
+            top: 20%;
+            right: 10%;
+        }
+
+        .star3 {
+            bottom: 25%;
+            left: 8%;
+        }
+
+        .star4 {
+            top: 70%;
+            right: 15%;
+        }
+
+        /* Container chính */
+        .container {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            width: 90%;
+            max-width: 1200px;
+            gap: 50px;
+        }
+
+        /* Phần bên trái - Happy Birthday */
+        .left-section {
+            text-align: left;
+        }
+
+        .birthday-title {
+            font-size: 80px;
+            font-weight: bold;
+            line-height: 1;
+            margin-bottom: 20px;
+        }
+
+        .happy-text {
+            color: #fff;
+            text-shadow: 3px 3px 0 #333;
+            -webkit-text-stroke: 2px #333;
+        }
+
+        .birthday-text {
+            color: #4a90e2;
+            text-shadow: 3px 3px 0 #333;
+            -webkit-text-stroke: 2px #333;
+        }
+
+        .date-badge {
+            background: #7bb3f0;
+            color: #333;
+            padding: 12px 40px;
+            border-radius: 50px;
+            font-size: 24px;
+            display: inline-block;
+            margin: 20px 0;
+            border: 3px solid #333;
+            position: relative;
+        }
+
+        .date-badge::before,
+        .date-badge::after {
+            content: '★';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 20px;
+        }
+
+        .date-badge::before {
+            left: 15px;
+        }
+
+        .date-badge::after {
+            right: 15px;
+        }
+
+        .letter-button {
+            background: #4a90e2;
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            margin-top: 20px;
+            display: inline-block;
+            border: 3px solid #333;
+            box-shadow: 0 4px 0 #333;
+            transition: all 0.1s;
+        }
+
+        .letter-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 #333;
+        }
+
+        .letter-button:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #333;
+        }
+
+        .photo-button {
+            background: #5b9fd9;
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            margin-top: 20px;
+            margin-left: 15px;
+            display: inline-block;
+            border: 3px solid #333;
+            box-shadow: 0 4px 0 #333;
+            transition: all 0.1s;
+        }
+
+        .photo-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 #333;
+        }
+
+        .photo-button:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #333;
+        }
+
+        /* 3D Photo Carousel */
+        .carousel-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .carousel-modal.active {
+            display: flex;
+        }
+
+        .carousel-container {
+            width: 100%;
+            height: 100%;
+            perspective: 1200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .carousel {
+            position: relative;
+            width: 300px;
+            height: 400px;
+            transform-style: preserve-3d;
+            animation: rotate 20s infinite linear;
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotateY(0deg);
+            }
+
+            to {
+                transform: rotateY(360deg);
+            }
+        }
+
+        .carousel-item {
+            position: absolute;
+            width: 500px;
+            height: 350px;
+            left: 0;
+            top: 0;
+            border: 3px solid #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .carousel-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .carousel-item:nth-child(1) {
+            transform: rotateY(0deg) translateZ(500px);
+        }
+
+        .carousel-item:nth-child(2) {
+            transform: rotateY(72deg) translateZ(500px);
+        }
+
+        .carousel-item:nth-child(3) {
+            transform: rotateY(144deg) translateZ(500px);
+        }
+
+        .carousel-item:nth-child(4) {
+            transform: rotateY(216deg) translateZ(500px);
+        }
+
+        .carousel-item:nth-child(5) {
+            transform: rotateY(288deg) translateZ(500px);
+        }
+
+        .carousel-close {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: #fff;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s;
+        }
+
+        .carousel-close:hover {
+            background: #f0f0f0;
+            transform: rotate(90deg);
+        }
+
+        .carousel-upload {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #4a90e2;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            border: 3px solid #fff;
+            font-size: 18px;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s;
+        }
+
+        .carousel-upload:hover {
+            background: #5b9fd9;
+            transform: translateX(-50%) translateY(-3px);
+        }
+
+        #carouselInput {
+            display: none;
+        }
+
+        .smiley {
+            font-size: 60px;
+            margin-top: 30px;
+            display: inline-block;
+        }
+
+        /* Phần bên phải - Balloons */
+        .right-section {
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+            justify-content: center;
+        }
+
+        .balloon {
+            position: relative;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .balloon-circle {
+            width: 450px;
+            height: 320px;
+            background: #7bb3f0;
+            border-radius: 30px;
+            position: relative;
+            border: 3px solid #333;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .balloon-circle:hover {
+            transform: scale(1.02);
+        }
+
+        .balloon-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 30px;
+        }
+
+        .upload-prompt {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            font-size: 18px;
+            text-align: center;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .balloon-circle:hover .upload-prompt {
+            opacity: 1;
+        }
+
+        .upload-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        #imageInput {
+            display: none;
+        }
+
+        .balloon-string {
+            width: 2px;
+            height: 60px;
+            background: #333;
+            position: absolute;
+            bottom: -60px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .balloon-name {
+            background: #7bb3f0;
+            color: #fff;
+            padding: 8px 25px;
+            border-radius: 50px;
+            position: absolute;
+            bottom: -90px;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 3px solid #333;
+            font-weight: bold;
+            font-size: 18px;
+            white-space: nowrap;
+        }
+
+
+
+        /* Modal/Letter */
+        .letter-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s;
+        }
+
+        .letter-modal.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .letter-card {
+            background: #fff9f0;
+            padding: 50px;
+            border-radius: 20px;
+            max-width: 700px;
+            width: 90%;
+            position: relative;
+            border: 3px solid #333;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            animation: slideIn 0.5s;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 35px;
+            height: 35px;
+            background: #fff;
+            border: 2px solid #333;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            font-size: 20px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .close-btn:hover {
+            background: #f0f0f0;
+            transform: rotate(90deg);
+        }
+
+        .letter-header {
+            font-family: 'Brush Script MT', cursive;
+            font-size: 36px;
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        .letter-content {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .hearts-section {
+            position: relative;
+            width: 280px;
+            height: 220px;
+            flex-shrink: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .heart {
+            position: absolute;
+            width: 100px;
+            height: 90px;
+            background: #4a90e2;
+        }
+
+        .heart::before {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 90px;
+            background: inherit;
+            border-radius: 50%;
+            top: -50px;
+            left: 0;
+        }
+
+        .heart::after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 90px;
+            background: inherit;
+            border-radius: 50%;
+            top: 0;
+            left: -50px;
+        }
+
+        .heart1 {
+            top: 55px;
+            left: 55px;
+            z-index: 2;
+            background: #5b9fd9;
+            transform: rotate(0deg);
+        }
+
+        .heart2 {
+            top: 40px;
+            left: 105px;
+            background: #8ec5f5;
+            z-index: 1;
+            width: 110px;
+            height: 100px;
+            transform: rotate(0deg);
+        }
+
+        .heart2::before {
+            width: 110px;
+            height: 100px;
+            top: -55px;
+        }
+
+        .heart2::after {
+            width: 110px;
+            height: 100px;
+            left: -55px;
+        }
+
+        .heart-shadow {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 210px;
+            height: 20px;
+            background: rgba(0, 0, 0, 0.12);
+            border-radius: 50%;
+            filter: blur(12px);
+            z-index: 0;
+        }
+
+        .message-section {
+            flex: 1;
+        }
+
+        .stamp {
+            position: absolute;
+            top: 40px;
+            right: 60px;
+            width: 80px;
+            height: 80px;
+            border: 3px solid #4a90e2;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transform: rotate(15deg);
+        }
+
+        .stamp-text {
+            font-size: 22px;
+            font-weight: bold;
+            color: #4a90e2;
+        }
+
+        .stamp-lines {
+            position: absolute;
+            width: 120%;
+            height: 2px;
+            background: #4a90e2;
+        }
+
+        .stamp-line1 {
+            top: 20%;
+            transform: rotate(-10deg);
+        }
+
+        .stamp-line2 {
+            bottom: 20%;
+            transform: rotate(-10deg);
+        }
+
+        .stamp-heart {
+            position: absolute;
+            top: -15px;
+            right: -10px;
+            font-size: 30px;
+            color: #4a90e2;
+        }
+
+        .message-text {
+            font-family: 'Brush Script MT', cursive;
+            font-size: 20px;
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .cat-icon {
+            position: absolute;
+            bottom: 20px;
+            right: 40px;
+            font-size: 40px;
+            opacity: 0.3;
+        }
+
+        /* Music Player */
+        .music-player {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px 20px;
+            border-radius: 50px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 1000;
+            border: 2px solid #4a90e2;
+        }
+
+        .music-icon {
+            font-size: 24px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        .music-controls {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .music-btn {
+            background: #4a90e2;
+            color: white;
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .music-btn:hover {
+            background: #5b9fd9;
+            transform: scale(1.1);
+        }
+
+        .upload-music-btn {
+            background: #7bb3f0;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            width: auto;
+        }
+
+        .music-title {
+            font-size: 14px;
+            color: #333;
+            max-width: 150px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Dây cờ trang trí -->
+    <div class="bunting bunting-left">
+        <div class="flag"></div>
+        <div class="flag"></div>
+        <div class="flag"></div>
+        <div class="flag"></div>
+        <div class="flag"></div>
+    </div>
+    <div class="bunting bunting-right">
+        <div class="flag"></div>
+        <div class="flag"></div>
+        <div class="flag"></div>
+        <div class="flag"></div>
+        <div class="flag"></div>
+    </div>
+
+    <!-- Ngôi sao trang trí -->
+    <div class="star star1"></div>
+    <div class="star star2"></div>
+    <div class="star star3"></div>
+    <div class="star star4"></div>
+
+    <!-- Container chính -->
+    <div class="container">
+        <!-- Phần bên trái -->
+        <div class="left-section">
+            <div class="birthday-title">
+                <div class="happy-text">Happy</div>
+                <div class="birthday-text">Birthday</div>
+            </div>
+            <div class="date-badge">31/12/1967</div>
+            <br>
+            <button class="letter-button" onclick="openLetter()">Nhận thư nè :)))</button>
+            <button class="photo-button" onclick="openCarousel()">Kỉ Niệm</button>
+            <div class="smiley">☺</div>
+        </div>
+
+        <!-- Phần bên phải - Balloons -->
+        <div class="right-section">
+            <div class="balloon">
+                <div class="balloon-circle" onclick="document.getElementById('imageInput').click()">
+                    <img id="balloonImage" class="balloon-image"
+                        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280'%3E%3Crect width='280' height='280' fill='%237bb3f0'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-size='80' fill='%23fff'%3E📷%3C/text%3E%3C/svg%3E"
+                        alt="Click to upload image">
+                    <div class="upload-prompt">
+                        <div class="upload-icon">📸</div>
+                        <div>Click để thay đổi ảnh</div>
+                    </div>
+                </div>
+                <div class="balloon-string"></div>
+                <div class="balloon-name">Daddy</div>
+            </div>
+        </div>
+
+        <input type="file" id="imageInput" accept="image/*">
+    </div>
+
+    <!-- Music Player -->
+    <div class="music-player">
+        <div class="music-icon">🎵</div>
+        <div class="music-title" id="musicTitle">Upload music</div>
+        <div class="music-controls">
+            <button class="music-btn" id="playPauseBtn" onclick="toggleMusic()">▶️</button>
+            <button class="music-btn upload-music-btn"
+                onclick="document.getElementById('musicInput').click()">📁</button>
+        </div>
+        <audio id="backgroundMusic" loop autoplay>
+            <source src="happy-birthday-220024.mp3" type="audio/mpeg">
+        </audio>
+        <input type="file" id="musicInput" accept="audio/*" style="display: none;">
+    </div>
+
+    <script>
+        // Load balloon image immediately
+        (function () {
+            const savedBalloonImage = localStorage.getItem('balloonImage');
+            console.log('Loading balloon image from localStorage:', savedBalloonImage ? 'Found (size: ' + savedBalloonImage.length + ')' : 'Not found');
+            if (savedBalloonImage) {
+                const img = document.getElementById('balloonImage');
+                if (img) {
+                    img.src = savedBalloonImage;
+                    console.log('Balloon image loaded successfully');
+                } else {
+                    console.log('ERROR: balloonImage element not found');
+                }
+            }
+        })();
+    </script>
+
+    <!-- Letter Modal -->
+    <div class="letter-modal" id="letterModal">
+        <div class="letter-card">
+            <div class="close-btn" onclick="closeLetter()">✕</div>
+
+            <div class="letter-header">Chúc mừng sinh nhật Ba yêu quý! 💙</div>
+
+            <div class="letter-content">
+                <div class="hearts-section">
+                    <div class="heart heart1"></div>
+                    <div class="heart heart2"></div>
+                    <div class="heart-shadow"></div>
+                </div>
+
+                <div class="message-section">
+                    <div class="stamp">
+                        <div class="stamp-lines stamp-line1"></div>
+                        <div class="stamp-text">BA</div>
+                        <div class="stamp-lines stamp-line2"></div>
+                        <div class="stamp-heart">💙</div>
+                    </div>
+
+                    <div class="message-text">
+                        Con chúc Ba sinh nhật vui vẻ, luôn mạnh khỏe và hạnh phúc.<br>
+                        Cảm ơn Ba vì tất cả những gì Ba đã làm cho gia đình.<br>
+                        Con yêu Ba rất nhiều! ❤️
+                    </div>
+                </div>
+            </div>
+
+            <div class="cat-icon">🐱</div>
+        </div>
+    </div>
+
+    <!-- 3D Photo Carousel Modal -->
+    <div class="carousel-modal" id="carouselModal">
+        <div class="carousel-close" onclick="closeCarousel()">✕</div>
+        <div class="carousel-upload" onclick="document.getElementById('carouselInput').click()">
+            Thêm ảnh mới 📷
+        </div>
+
+        <div class="carousel-container">
+            <div class="carousel" id="carousel">
+                <div class="carousel-item">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='350'%3E%3Crect width='500' height='350' fill='%234a90e2'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-size='60' fill='%23fff'%3E1%3C/text%3E%3C/svg%3E"
+                        alt="Photo 1">
+                </div>
+                <div class="carousel-item">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='350'%3E%3Crect width='500' height='350' fill='%235b9fd9'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-size='60' fill='%23fff'%3E2%3C/text%3E%3C/svg%3E"
+                        alt="Photo 2">
+                </div>
+                <div class="carousel-item">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='350'%3E%3Crect width='500' height='350' fill='%237bb3f0'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-size='60' fill='%23fff'%3E3%3C/text%3E%3C/svg%3E"
+                        alt="Photo 3">
+                </div>
+                <div class="carousel-item">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='350'%3E%3Crect width='500' height='350' fill='%234a90e2'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-size='60' fill='%23fff'%3E4%3C/text%3E%3C/svg%3E"
+                        alt="Photo 4">
+                </div>
+                <div class="carousel-item">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='350'%3E%3Crect width='500' height='350' fill='%235b9fd9'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-size='60' fill='%23fff'%3E5%3C/text%3E%3C/svg%3E"
+                        alt="Photo 5">
+                </div>
+            </div>
+        </div>
+
+        <input type="file" id="carouselInput" accept="image/*" multiple>
+    </div>
+
+    <script>
+        // Load carousel images immediately
+        (function () {
+            console.log('Loading carousel images from localStorage...');
+            const carouselItems = document.querySelectorAll('.carousel-item img');
+            let loadedCount = 0;
+            carouselItems.forEach((img, index) => {
+                const savedImage = localStorage.getItem('carouselImage' + index);
+                if (savedImage) {
+                    img.src = savedImage;
+                    loadedCount++;
+                    console.log('Carousel image', index + 1, 'loaded (size:', savedImage.length, ')');
+                } else {
+                    console.log('Carousel image', index + 1, 'not found in localStorage');
+                }
+            });
+            console.log('Total carousel images loaded:', loadedCount, 'of', carouselItems.length);
+        })();
+    </script>
+
+    <script>
+        function openLetter() {
+            document.getElementById('letterModal').classList.add('active');
+        }
+
+        function closeLetter() {
+            document.getElementById('letterModal').classList.remove('active');
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('letterModal').addEventListener('click', function (e) {
+            if (e.target === this) {
+                closeLetter();
+            }
+        });
+
+        // Load saved images on page load
+        document.addEventListener('DOMContentLoaded', function () {
+            const savedBalloonImage = localStorage.getItem('balloonImage');
+            if (savedBalloonImage) {
+                document.getElementById('balloonImage').src = savedBalloonImage;
+            }
+
+            const carouselItems = document.querySelectorAll('.carousel-item img');
+            carouselItems.forEach((img, index) => {
+                const savedImage = localStorage.getItem('carouselImage' + index);
+                if (savedImage) {
+                    img.src = savedImage;
+                }
+            });
+        });
+
+        // Handle image upload
+        document.getElementById('imageInput').addEventListener('change', async function (e) {
+            const file = e.target.files[0];
+            if (file) {
+                try {
+                    const compressedImage = await compressImage(file, 800, 600, 0.7);
+                    document.getElementById('balloonImage').src = compressedImage;
+                    localStorage.setItem('balloonImage', compressedImage);
+                    console.log('Balloon image saved to localStorage, compressed size:', compressedImage.length);
+                } catch (error) {
+                    console.error('Failed to save balloon image:', error);
+                }
+            }
+        });
+
+        // Carousel functions
+        function openCarousel() {
+            document.getElementById('carouselModal').classList.add('active');
+        }
+
+        function closeCarousel() {
+            document.getElementById('carouselModal').classList.remove('active');
+        }
+
+        // Close carousel when clicking outside
+        document.getElementById('carouselModal').addEventListener('click', function (e) {
+            if (e.target === this) {
+                closeCarousel();
+            }
+        });
+
+        // Compress image to reduce localStorage usage
+        function compressImage(file, maxWidth, maxHeight, quality) {
+            return new Promise((resolve) => {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    const img = new Image();
+                    img.onload = function () {
+                        const canvas = document.createElement('canvas');
+                        let width = img.width;
+                        let height = img.height;
+
+                        if (width > maxWidth || height > maxHeight) {
+                            const ratio = Math.min(maxWidth / width, maxHeight / height);
+                            width *= ratio;
+                            height *= ratio;
+                        }
+
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // Handle carousel image uploads
+        let currentCarouselIndex = 0;
+        document.getElementById('carouselInput').addEventListener('change', function (e) {
+            const files = e.target.files;
+            if (files.length > 0) {
+                const carouselItems = document.querySelectorAll('.carousel-item img');
+
+                Array.from(files).forEach(async (file, index) => {
+                    if (index < carouselItems.length) {
+                        try {
+                            const compressedImage = await compressImage(file, 800, 600, 0.7);
+                            carouselItems[index].src = compressedImage;
+                            localStorage.setItem('carouselImage' + index, compressedImage);
+                            console.log('Carousel image', index + 1, 'saved (compressed size:', compressedImage.length, 'bytes)');
+                        } catch (e) {
+                            console.error('Failed to save carousel image', index + 1, ':', e.message);
+                            if (e.name === 'QuotaExceededError') {
+                                alert('Storage quota exceeded! Try using smaller images or clear old data.');
+                            }
+                        }
+                    }
+                });
+
+                e.target.value = '';
+            }
+        });
+
+        // Allow clicking individual carousel items to replace them
+        document.querySelectorAll('.carousel-item').forEach((item, index) => {
+            item.style.cursor = 'pointer';
+            item.addEventListener('click', function (e) {
+                e.stopPropagation();
+                const input = document.createElement('input');
+                input.type = 'file';
+                input.accept = 'image/*';
+                input.onchange = async function (event) {
+                    const file = event.target.files[0];
+                    if (file) {
+                        try {
+                            const compressedImage = await compressImage(file, 800, 600, 0.7);
+                            item.querySelector('img').src = compressedImage;
+                            localStorage.setItem('carouselImage' + index, compressedImage);
+                            console.log('Carousel image', index + 1, 'replaced (compressed)');
+                        } catch (error) {
+                            console.error('Failed to replace carousel image', index + 1, ':', error);
+                        }
+                    }
+                };
+                input.click();
+            });
+        });
+
+        // Music Player Functions
+        const audio = document.getElementById('backgroundMusic');
+        const playPauseBtn = document.getElementById('playPauseBtn');
+        const musicTitle = document.getElementById('musicTitle');
+
+        // Set initial music title
+        musicTitle.textContent = 'Happy Birthday';
+
+        // Try to autoplay on page load
+        audio.play().then(() => {
+            playPauseBtn.textContent = '⏸️';
+            console.log('Music started playing');
+        }).catch(err => {
+            console.log('Autoplay blocked by browser. Click play button to start music.');
+            playPauseBtn.textContent = '▶️';
+        });
+
+        // Load saved music on page load (if user uploaded custom music)
+        const savedMusic = localStorage.getItem('backgroundMusic');
+        const savedMusicName = localStorage.getItem('musicName');
+        if (savedMusic) {
+            audio.src = savedMusic;
+            musicTitle.textContent = savedMusicName || 'Custom Music';
+            console.log('Custom music loaded from localStorage');
+        }
+
+        // Toggle play/pause
+        function toggleMusic() {
+            if (audio.paused) {
+                audio.play().then(() => {
+                    playPauseBtn.textContent = '⏸️';
+                }).catch(err => {
+                    console.log('Autoplay prevented:', err);
+                });
+            } else {
+                audio.pause();
+                playPauseBtn.textContent = '▶️';
+            }
+        }
+
+        // Handle music upload
+        document.getElementById('musicInput').addEventListener('change', function (e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (event) {
+                    const musicData = event.target.result;
+                    audio.src = musicData;
+                    musicTitle.textContent = file.name;
+
+                    try {
+                        localStorage.setItem('backgroundMusic', musicData);
+                        localStorage.setItem('musicName', file.name);
+                        console.log('Music saved:', file.name, '(size:', musicData.length, 'bytes)');
+
+                        // Auto play after upload
+                        audio.play().then(() => {
+                            playPauseBtn.textContent = '⏸️';
+                        });
+                    } catch (error) {
+                        console.error('Failed to save music:', error);
+                        if (error.name === 'QuotaExceededError') {
+                            alert('Music file too large for storage. Try a smaller file or clear some images.');
+                        }
+                    }
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Update button when audio ends (for non-looping)
+        audio.addEventListener('ended', function () {
+            playPauseBtn.textContent = '▶️';
+        });
+    </script>
+</body>
+
+</html>
